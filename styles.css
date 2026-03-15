@@ -1,0 +1,339 @@
+/* ----------------- GENERAL STYLES ----------------- */
+body {
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    background-color: #fff0f6;
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    max-width: 600px;
+    margin: 0 auto;
+    background: #ffe4e1;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+h1 {
+    color: #ff69b4;
+    margin-bottom: 25px;
+    font-size: 2rem;
+}
+
+/* ----------------- TASK INPUT ----------------- */
+.task-input {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.task-input input {
+    flex: 1;
+    padding: 12px 15px;
+    font-size: 16px;
+    border: 2px solid #ffb6c1;
+    border-radius: 15px;
+    outline: none;
+    transition: border 0.3s, box-shadow 0.3s;
+}
+
+.task-input input:focus {
+    border-color: #ff1493;
+    box-shadow: 0 0 8px rgba(255,20,147,0.4);
+}
+
+.task-input button {
+    padding: 12px 20px;
+    font-size: 16px;
+    border: none;
+    border-radius: 15px;
+    background-color: #ff69b4;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.task-input button:hover {
+    background-color: #ff1493;
+    transform: scale(1.05);
+}
+
+.task-input button.loading {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* ----------------- SEARCH INPUT ----------------- */
+.task-search {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.task-search input {
+    flex: 1;
+    padding: 10px 15px;
+    font-size: 16px;
+    border: 2px solid #ffb6c1;
+    border-radius: 15px;
+    outline: none;
+    transition: border 0.3s, box-shadow 0.3s;
+}
+
+.task-search input:focus {
+    border-color: #ff1493;
+    box-shadow: 0 0 8px rgba(255,20,147,0.4);
+}
+
+#searchStatus {
+    font-size: 0.9rem;
+    color: #ff1493;
+}
+
+/* ----------------- REFRESH BUTTON ----------------- */
+#refreshBtn {
+    padding: 10px 20px;
+    margin-bottom: 20px;
+    border: none;
+    border-radius: 15px;
+    background-color: #ff69b4;
+    color: white;
+    cursor: pointer;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+#refreshBtn:hover {
+    background-color: #ff1493;
+    transform: scale(1.05);
+}
+
+/* ----------------- TASK LIST ----------------- */
+#taskList {
+    list-style: none;
+    padding: 0;
+    margin-top: 10px;
+}
+
+#taskList li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(135deg, #ffe4e1, #fff0f6);
+    margin-bottom: 12px;
+    padding: 12px 20px;
+    border-radius: 15px;
+    box-shadow: 0 6px 12px rgba(255,105,180,0.3);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#taskList li:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 16px rgba(255,105,180,0.4);
+}
+
+#taskList li.expired {
+    background: linear-gradient(135deg, #ffd6dc, #ffe4e1);
+    text-decoration: line-through;
+}
+
+/* Timer inside Task */
+.timer {
+    font-weight: bold;
+    margin-left: 12px;
+    color: #ff1493;
+    font-size: 16px;
+}
+
+/* Delete Button inside Task */
+#taskList li button {
+    margin-left: 12px;
+    padding: 6px 12px;
+    font-size: 14px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    background-color: #ff69b4;
+    color: white;
+    transition: background 0.3s, transform 0.2s;
+}
+
+#taskList li button:hover {
+    background-color: #ff1493;
+    transform: scale(1.05);
+}
+
+/* ----------------- NOTIFICATIONS ----------------- */
+.notification {
+    padding: 12px 20px;
+    margin-top: 12px;
+    border-radius: 15px;
+    color: #fff;
+    opacity: 0.95;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    transform: translateY(-10px);
+    font-size: 16px;
+}
+
+.notification.success { background-color: #ff69b4; }
+.notification.error { background-color: #ff4500; }
+.notification.warning { background-color: #ffa500; color: #000; }
+
+.notification.fade-out { 
+    opacity: 0; 
+    transform: translateY(-30px); 
+}
+
+/* ----------------- CONFIRM DIALOG ----------------- */
+.confirm-dialog {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #ffe4e1;
+    padding: 25px 30px;
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    z-index: 1001;
+    text-align: center;
+}
+
+.confirm-dialog.hidden { display: none; }
+
+.confirm-dialog p {
+    margin-bottom: 15px;
+    font-size: 16px;
+    color: #ff1493;
+}
+
+.confirm-dialog button {
+    margin: 8px;
+    padding: 8px 14px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+#confirmYes { background-color: #ff69b4; color: white; }
+#confirmNo { background-color: #ffb6c1; color: white; }
+
+#confirmYes:hover { background-color: #ff1493; transform: scale(1.05); }
+#confirmNo:hover { background-color: #ff69b4; transform: scale(1.05); }
+
+/* ----------------- LOADING OVERLAY ----------------- */
+.loading-overlay {
+    position: fixed;
+    top:0;
+    left:0;
+    right:0;
+    bottom:0;
+    background: rgba(255,182,193,0.4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.loading-overlay.hidden { display: none; }
+
+.spinner {
+    width: 50px;
+    height: 50px;
+    border: 5px solid #ffc0cb;
+    border-top-color: #ff1493;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.task-card{
+
+background:white;
+
+padding:15px;
+
+border-radius:15px;
+
+margin-bottom:15px;
+
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+
+}
+
+.task-header{
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+}
+
+.status{
+
+background:#ffd6e8;
+
+color:#ff1493;
+
+padding:3px 10px;
+
+border-radius:10px;
+
+font-size:12px;
+
+}
+
+.task-time{
+
+margin:10px 0;
+
+}
+
+.task-buttons{
+
+display:flex;
+
+gap:10px;
+
+}
+
+.task-buttons button{
+
+border:none;
+
+padding:8px 14px;
+
+border-radius:10px;
+
+cursor:pointer;
+
+color:white;
+
+}
+
+.done-btn{
+
+background:#28a745;
+
+}
+
+.pause-btn{
+
+background:#ffa500;
+
+}
+
+.delete-btn{
+
+background:#ff3b30;
+
+}
